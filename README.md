@@ -91,7 +91,7 @@ That's all: the bell is in the toolbar, and notes, comments and posts start arri
 
 ## Requirements
 
-- WordPress 7.0 or later (tested up to 7.1; note mentions need 7.1)
+- WordPress 7.0 or later (tested up to 7.2; note mentions need 7.1)
 - PHP 8.2 or later
 - MySQL or MariaDB, or SQLite through the official integration plugin
 
