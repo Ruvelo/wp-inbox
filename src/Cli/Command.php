@@ -287,7 +287,7 @@ final class Command
             WP_CLI::error(sprintf('There’s no user “%s”.', $value));
         }
 
-        return $user->ID ?? 0;
+        return $user->ID;
     }
 
     private static function find(string $value): ?WP_User
