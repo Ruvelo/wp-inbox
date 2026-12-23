@@ -250,7 +250,9 @@ final class NotifyTest extends TestCase
 
         $this->assertSame('IL', $n->avatar());
         $this->assertSame('2 hours ago', $n->timeAgo());
-        $this->assertSame('Today', $n->day());
+        // Not $n: two hours ago is yesterday between midnight and 2am.
+        $this->assertSame('Today', Factory::create($user, ['created_at' => time()])->day());
+        $this->assertSame('Yesterday', Factory::create($user, ['created_at' => time() - DAY_IN_SECONDS])->day());
         $this->assertStringEndsWith('…', $n->excerpt(40));
         $this->assertSame('!', Factory::create($user, ['icon' => '!'])->avatar());
         $array = $n->toArray();
